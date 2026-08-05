@@ -12,6 +12,12 @@ import { getProjectContent } from "@/lib/mdx";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
+export async function generateStaticParams() {
+  return projects.map((project) => ({
+    slug: project.slug,
+  }));
+}
+
 interface ProjectPageProps {
   params: Promise<{
     slug: string;
