@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import "./globals.css";
 import { MainLayout } from "@/components/layout/MainLayout";
+import { profile } from "@/data/profile";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,8 +16,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Your Name | Portfolio",
-  description: "Personal portfolio website",
+  metadataBase: new URL("https://advijithkumar.adawnix.in"),
+  title: `${profile.name} | Portfolio`,
+  description: profile.about.intro,
+  openGraph: {
+    title: `${profile.name} | Portfolio`,
+    description: profile.about.intro,
+    images: [
+      {
+        url: profile.avatar,
+        width: 1200,
+        height: 630,
+        alt: `${profile.name}`,
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
