@@ -59,7 +59,7 @@ export function SocialRail() {
   return (
     <aside
       aria-label="Site Navigation and Socials"
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 lg:bottom-auto lg:top-1/2 lg:left-8 lg:-translate-y-1/2 lg:translate-x-0 z-50 pointer-events-none"
+      className="fixed bottom-6 left-1/2 -translate-x-1/2 lg:bottom-auto lg:top-1/2 lg:right-8 lg:left-auto lg:-translate-y-1/2 lg:translate-x-0 z-50 pointer-events-none"
     >
       <div className="pointer-events-auto flex flex-row lg:flex-col items-center gap-0.5 sm:gap-1.5 p-1 sm:p-2 bg-white/90 dark:bg-black/80 backdrop-blur-md border-2 border-black shadow-[3px_3px_0px_0px_#000000] lg:shadow-[4px_4px_0px_0px_#000000] rounded-full">
         {/* Navigation Section */}
