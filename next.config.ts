@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true, // Required for static exports
   },
-  basePath: "/portfolio", // Matches repository name
 };
 
 export default nextConfig;

@@ -7,7 +7,7 @@ export const profile = {
     "Final-year Computer Science and Engineering student with a strong passion for Backend Development, Linux systems, and PostgreSQL. Experienced in building Web and Mobile applications using Node.js, Express, React, Spring Boot, and Flutter.",
   location: "Tamil Nadu, India",
   availability: "Open to opportunities",
-  resume: "/portfolio/resume/resume.pdf",
+  resume: "/resume/resume.pdf",
   avatar: "/public/icons/avatar.svg",
 
   about: {
