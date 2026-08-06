@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     ],
   },
 };
-
+// entry point
 export default function RootLayout({
   children,
 }: Readonly<{
