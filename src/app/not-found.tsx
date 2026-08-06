@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Home, EyeOff } from "lucide-react";
+import { Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
@@ -12,41 +12,34 @@ export default function NotFound() {
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 100 }}
-        className="max-w-md w-full border-4 border-black dark:border-[#DEDFE0] bg-card text-card-foreground p-8 shadow-flat relative overflow-hidden"
+        className="max-w-md w-full border-4 border-black dark:border-[#DEDFE0] bg-card text-card-foreground p-6 sm:p-8 shadow-flat relative overflow-hidden"
       >
-        {/* Animated eye/face icon */}
-        <motion.div
-          animate={{
-            y: [0, -10, 0],
-            rotate: [0, -5, 5, 0],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="mx-auto w-16 h-16 sm:w-20 sm:h-20 border-4 border-black dark:border-[#DEDFE0] bg-[#FE7F2D] flex items-center justify-center text-black mb-6 shadow-[3px_3px_0px_0px_#000000] dark:shadow-[3px_3px_0px_0px_#DEDFE0]"
-        >
-          <EyeOff className="size-8 sm:size-10 stroke-[2.5]" />
-        </motion.div>
+        {/* Confused Cat GIF */}
+        <div className="relative mx-auto w-full aspect-video border-4 border-black dark:border-[#DEDFE0] mb-6 shadow-[3px_3px_0px_0px_#000000] dark:shadow-[3px_3px_0px_0px_#DEDFE0] overflow-hidden bg-muted">
+          <img
+            src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYTYyejN6NWFqeXJmbnoyeDZ6aGNnaGhmbWxzM21zdnRmbnl3cWtnZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/dnLm63dmD9lXW/giphy.gif"
+            alt="Confused cat looking around"
+            className="w-full h-full object-cover"
+          />
+        </div>
 
-        <h1 className="text-6xl font-black lowercase tracking-tight text-black dark:text-white leading-none">
-          404
+        <h1 className="text-4xl sm:text-5xl font-black lowercase tracking-tight text-black dark:text-white leading-none">
+          oops!
         </h1>
         
-        <h2 className="mt-4 text-lg sm:text-xl font-bold lowercase text-[#233D4D] dark:text-[#FE7F2D]">
-          lost in the codebase?
+        <h2 className="mt-3 text-lg sm:text-xl font-bold lowercase text-[#233D4D] dark:text-[#FE7F2D]">
+          we can&apos;t find this page.
         </h2>
 
-        <p className="mt-4 text-xs sm:text-sm font-medium leading-relaxed text-muted-foreground">
-          this route doesn&apos;t exist. maybe the server evicted it, or perhaps you just wanted to see what our 404 page looks like. (it looks like this).
+        <p className="mt-3 text-xs sm:text-sm font-medium leading-relaxed text-muted-foreground">
+          it looks like you took a wrong turn. let&apos;s get you back home.
         </p>
 
         {/* Back to Safety Button */}
         <motion.div
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="mt-8"
+          className="mt-6 sm:mt-8"
         >
           <Button asChild className="w-full h-11 sm:h-12 text-xs sm:text-sm font-bold border-2 border-black dark:border-white">
             <Link href="/" className="lowercase inline-flex items-center justify-center gap-2">
