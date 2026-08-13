@@ -18,21 +18,31 @@ export function Hero() {
       id="hero"
       className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-transparent py-16 sm:py-20 border-b-2 border-border"
     >
-      {/* Neo-brutalist decorative background elements with motion hover */}
+      {/* Background Decorative Blocks */}
       <motion.div
         animate={{ y: [0, -10, 0], rotate: [0, 2, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 right-10 -z-10 hidden size-72 border-4 border-black bg-[#FE7F2D] shadow-[8px_8px_0px_0px_#000000] lg:block"
+        className="absolute top-1/4 right-10 -z-10 hidden size-72 border-4 border-black bg-[#FE7F2D] shadow-[8px_8px_0px_0px_#000000] lg:block opacity-20"
       />
       <motion.div
         animate={{ y: [0, 12, 0], rotate: [0, -2, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-10 right-1/4 -z-10 hidden size-48 border-4 border-black bg-[#233D4D] shadow-[6px_6px_0px_0px_#000000] lg:block"
+        className="absolute bottom-10 left-10 -z-10 hidden size-48 border-4 border-black bg-[#233D4D] shadow-[6px_6px_0px_0px_#000000] lg:block opacity-20"
       />
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-[1fr_auto] items-center gap-8 lg:gap-12">
-          {/* Main Hero Information */}
+        <div className="grid lg:grid-cols-[auto_1fr_auto] items-center gap-6 lg:gap-8">
+          {/* Left Side Transparent 3D Line Penguin (Desktop) */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="hidden xl:flex justify-center"
+          >
+            <Penguin3DCanvas side="left" />
+          </motion.div>
+
+          {/* Main Hero Center Information */}
           <div className="max-w-3xl">
             <div className="gsap-reveal">
               <Badge className="mb-6 border-2 border-black bg-[#FE7F2D] text-black font-bold lowercase rounded-none px-3 py-1 text-xs shadow-[2px_2px_0px_0px_#000000]">
@@ -107,14 +117,14 @@ export function Hero() {
             </p>
           </div>
 
-          {/* 3D Penguin Mascot Canvas */}
+          {/* Right Side Transparent 3D Line Penguin */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="gsap-reveal flex justify-center lg:justify-end mt-4 lg:mt-0"
+            className="flex justify-center lg:justify-end mt-6 lg:mt-0"
           >
-            <Penguin3DCanvas />
+            <Penguin3DCanvas side="right" />
           </motion.div>
         </div>
       </div>
