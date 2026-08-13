@@ -21,6 +21,7 @@ export function CustomCursor() {
       return;
     }
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMobile(false);
 
     const handleMouseMove = (e: MouseEvent) => {

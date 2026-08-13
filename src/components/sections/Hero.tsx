@@ -10,12 +10,13 @@ import { Badge } from "@/components/ui/badge";
 import { Magnetic } from "@/components/common/Magnetic";
 import { SvgDrawLine } from "@/components/common/SvgDrawLine";
 import { GSAPSectionWrapper } from "@/components/sections/GSAPSectionWrapper";
+import { Penguin3DCanvas } from "@/components/canvas/Penguin3DCanvas";
 
 export function Hero() {
   return (
     <GSAPSectionWrapper
       id="hero"
-      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-transparent py-20 border-b-2 border-border"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-transparent py-16 sm:py-20 border-b-2 border-border"
     >
       {/* Neo-brutalist decorative background elements with motion hover */}
       <motion.div
@@ -30,64 +31,91 @@ export function Hero() {
       />
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl">
-          <div className="gsap-reveal">
-            <Badge className="mb-6 border-2 border-black bg-[#FE7F2D] text-black font-bold lowercase rounded-none px-3 py-1 text-xs shadow-[2px_2px_0px_0px_#000000]">
-              {profile.availability.toLowerCase()}
-            </Badge>
+        <div className="grid lg:grid-cols-[1fr_auto] items-center gap-8 lg:gap-12">
+          {/* Main Hero Information */}
+          <div className="max-w-3xl">
+            <div className="gsap-reveal">
+              <Badge className="mb-6 border-2 border-black bg-[#FE7F2D] text-black font-bold lowercase rounded-none px-3 py-1 text-xs shadow-[2px_2px_0px_0px_#000000]">
+                {profile.availability.toLowerCase()}
+              </Badge>
+            </div>
+
+            <p className="gsap-reveal text-base sm:text-lg font-bold tracking-wider text-[#233D4D] dark:text-[#FE7F2D]">
+              Hi, i&apos;m
+            </p>
+
+            <h1 className="gsap-reveal mt-3 text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight uppercase text-black dark:text-white leading-none">
+              {profile.name}
+            </h1>
+
+            <p className="gsap-reveal mt-4 text-lg sm:text-2xl lg:text-3xl font-extrabold text-[#233D4D] dark:text-[#DEDFE0] lowercase">
+              {profile.role.toLowerCase()}
+            </p>
+
+            {/* Anime.js SVG Accent line */}
+            <SvgDrawLine
+              className="my-2 max-w-md opacity-80"
+              strokeColor="#FE7F2D"
+            />
+
+            <p className="gsap-reveal mt-4 max-w-2xl text-sm sm:text-base md:text-lg font-medium leading-relaxed text-muted-foreground">
+              {profile.description}
+            </p>
+
+            <div className="gsap-reveal mt-8 flex flex-wrap gap-3 sm:gap-4">
+              <Magnetic>
+                <Button
+                  className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all"
+                  asChild
+                >
+                  <Link href="#projects">
+                    view projects
+                    <ArrowDown className="size-4 ml-1" />
+                  </Link>
+                </Button>
+              </Magnetic>
+
+              <Magnetic>
+                <Button
+                  variant="outline"
+                  className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all"
+                  asChild
+                >
+                  <a href={profile.resume} target="_blank" rel="noreferrer">
+                    resume
+                    <Download className="size-4 ml-1" />
+                  </a>
+                </Button>
+              </Magnetic>
+
+              <Magnetic>
+                <Button
+                  variant="secondary"
+                  className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all"
+                  asChild
+                >
+                  <a href="#contact">
+                    contact me
+                    <Mail className="size-4 ml-1" />
+                  </a>
+                </Button>
+              </Magnetic>
+            </div>
+
+            <p className="gsap-reveal mt-8 text-xs sm:text-sm font-bold lowercase tracking-wider text-[#233D4D] dark:text-[#FE7F2D]">
+              based in {profile.location.toLowerCase()}
+            </p>
           </div>
 
-          <p className="gsap-reveal text-base sm:text-lg font-black lowercase tracking-wider text-[#233D4D] dark:text-[#FE7F2D]">
-            hi, i&apos;m
-          </p>
-
-          <h1 className="gsap-reveal mt-3 text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight lowercase text-black dark:text-white leading-none">
-            {profile.name.toLowerCase()}
-          </h1>
-
-          <p className="gsap-reveal mt-4 text-lg sm:text-2xl lg:text-3xl font-extrabold text-[#233D4D] dark:text-[#DEDFE0] lowercase">
-            {profile.role.toLowerCase()}
-          </p>
-
-          {/* Anime.js SVG Accent line */}
-          <SvgDrawLine className="my-2 max-w-md opacity-80" strokeColor="#FE7F2D" />
-
-          <p className="gsap-reveal mt-4 max-w-2xl text-sm sm:text-base md:text-lg font-medium leading-relaxed text-muted-foreground">
-            {profile.description}
-          </p>
-
-          <div className="gsap-reveal mt-8 flex flex-wrap gap-3 sm:gap-4">
-            <Magnetic>
-              <Button className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all" asChild>
-                <Link href="#projects">
-                  view projects
-                  <ArrowDown className="size-4 ml-1" />
-                </Link>
-              </Button>
-            </Magnetic>
-
-            <Magnetic>
-              <Button variant="outline" className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all" asChild>
-                <a href={profile.resume} target="_blank" rel="noreferrer">
-                  resume
-                  <Download className="size-4 ml-1" />
-                </a>
-              </Button>
-            </Magnetic>
-
-            <Magnetic>
-              <Button variant="secondary" className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all" asChild>
-                <a href="#contact">
-                  contact me
-                  <Mail className="size-4 ml-1" />
-                </a>
-              </Button>
-            </Magnetic>
-          </div>
-
-          <p className="gsap-reveal mt-8 text-xs sm:text-sm font-bold lowercase tracking-wider text-[#233D4D] dark:text-[#FE7F2D]">
-            based in {profile.location.toLowerCase()}
-          </p>
+          {/* 3D Penguin Mascot Canvas */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="gsap-reveal flex justify-center lg:justify-end mt-4 lg:mt-0"
+          >
+            <Penguin3DCanvas />
+          </motion.div>
         </div>
       </div>
     </GSAPSectionWrapper>
