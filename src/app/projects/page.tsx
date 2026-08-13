@@ -16,18 +16,18 @@ export default function ProjectsPage() {
       <GSAPSectionWrapper className="border-b-2 border-border">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20 sm:px-6 lg:px-8 gsap-reveal">
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FE7F2D]">
-            portfolio
+            PORTFOLIO
           </p>
 
-          <h1 className="mt-2 text-4xl sm:text-5xl lg:text-6xl font-black lowercase tracking-tight text-black dark:text-white">
-            projects
+          <h1 className="mt-2 text-4xl sm:text-5xl lg:text-6xl font-black capitalize tracking-tight text-black dark:text-white">
+            Projects
           </h1>
 
           <SvgDrawLine className="my-2 max-w-sm opacity-60" strokeColor="#FE7F2D" />
 
           <p className="mt-4 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-muted-foreground">
-            A collection of software projects, experiments, and
-            technical work I&apos;ve built while learning and exploring
+            A collection of software projects, systems architectures, and
+            technical work I&apos;ve engineered while building and exploring
             different areas of computer science.
           </p>
         </div>

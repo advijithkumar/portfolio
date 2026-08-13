@@ -15,16 +15,16 @@ export default function BlogPage() {
       <GSAPSectionWrapper className="border-b-2 border-border pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 gsap-reveal">
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FE7F2D]">
-            writing
+            WRITING
           </p>
-          <h1 className="mt-2 text-4xl font-black lowercase tracking-tight sm:text-5xl lg:text-6xl text-black dark:text-white">
-            my blog
+          <h1 className="mt-2 text-4xl font-black capitalize tracking-tight sm:text-5xl lg:text-6xl text-black dark:text-white">
+            My Blog
           </h1>
 
           <SvgDrawLine className="my-2 max-w-sm opacity-60" strokeColor="#FE7F2D" />
 
           <p className="mt-5 max-w-2xl text-base sm:text-lg font-medium text-muted-foreground">
-            thoughts, technical tutorials, and articles about backend systems, software engineering, and ui design.
+            Thoughts, technical tutorials, and articles about backend systems, software engineering, and UI design.
           </p>
         </div>
       </GSAPSectionWrapper>
@@ -43,16 +43,16 @@ export default function BlogPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <Badge className="border border-black dark:border-[#EAECF0] bg-[#233D4D] dark:bg-[#FE7F2D] text-white dark:text-black font-bold rounded-none lowercase">
-                      {post.category.toLowerCase()}
+                    <Badge className="border border-black dark:border-[#EAECF0] bg-[#233D4D] dark:bg-[#FE7F2D] text-white dark:text-black font-bold rounded-none capitalize">
+                      {post.category}
                     </Badge>
                     <span className="text-xs font-semibold text-muted-foreground">
                       {post.date}
                     </span>
                   </div>
 
-                  <h2 className="mt-4 text-xl font-bold leading-tight group-hover:text-[#FE7F2D] transition-colors lowercase text-black dark:text-white">
-                    {post.title.toLowerCase()}
+                  <h2 className="mt-4 text-xl font-bold leading-tight group-hover:text-[#FE7F2D] transition-colors capitalize text-black dark:text-white">
+                    {post.title}
                   </h2>
 
                   <p className="mt-3 text-sm font-medium text-muted-foreground leading-relaxed">
@@ -76,9 +76,9 @@ export default function BlogPage() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="bg-[#EAECF0] dark:bg-[#233D4D] text-black dark:text-[#EAECF0] font-semibold text-[10px] lowercase tracking-wider px-2 py-0.5 border border-black/20 dark:border-white/20"
+                        className="bg-[#EAECF0] dark:bg-[#233D4D] text-black dark:text-[#EAECF0] font-semibold text-[10px] tracking-wider px-2 py-0.5 border border-black/20 dark:border-white/20"
                       >
-                        #{tag.toLowerCase()}
+                        #{tag}
                       </span>
                     ))}
                   </div>
@@ -86,9 +86,9 @@ export default function BlogPage() {
                   <Magnetic>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="interactive inline-flex items-center gap-2 text-sm font-bold text-[#233D4D] dark:text-[#FE7F2D] group-hover:text-[#FE7F2D] transition-colors lowercase"
+                      className="interactive inline-flex items-center gap-2 text-sm font-bold text-[#233D4D] dark:text-[#FE7F2D] group-hover:text-[#FE7F2D] transition-colors capitalize"
                     >
-                      read article
+                      Read Article
                       <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </Magnetic>

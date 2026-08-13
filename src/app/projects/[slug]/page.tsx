@@ -53,40 +53,40 @@ export default async function ProjectPage({
   return (
     <main>
       {/* Project Hero */}
-      <section className="border-b">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="border-b-2 border-border py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Button
             variant="ghost"
             asChild
-            className="-ml-3 mb-8"
+            className="-ml-3 mb-8 text-black dark:text-[#DEDFE0] capitalize"
           >
             <Link href="/projects">
               <ArrowLeft className="size-4" />
-              Back to projects
+              Back to Projects
             </Link>
           </Button>
 
           <div className="grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="secondary">
+                <Badge className="border border-black dark:border-[#DEDFE0] bg-[#233D4D] text-white font-bold rounded-none capitalize">
                   {project.category}
                 </Badge>
 
-                <Badge variant="outline">
+                <Badge variant="outline" className="border border-black dark:border-[#DEDFE0] font-bold rounded-none capitalize">
                   {project.status}
                 </Badge>
 
-                <span className="text-sm text-muted-foreground">
+                <span className="text-sm font-bold text-muted-foreground ml-2">
                   {project.year}
                 </span>
               </div>
 
-              <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 text-4xl font-black capitalize tracking-tight sm:text-5xl lg:text-6xl text-black dark:text-white">
                 {project.title}
               </h1>
 
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+              <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-muted-foreground">
                 {project.description}
               </p>
 
@@ -95,6 +95,7 @@ export default async function ProjectPage({
                   <Badge
                     key={technology}
                     variant="outline"
+                    className="border border-black dark:border-[#DEDFE0] font-bold rounded-none px-2.5 py-1 text-xs"
                   >
                     {technology}
                   </Badge>
@@ -104,14 +105,14 @@ export default async function ProjectPage({
               {(project.github || project.liveUrl) && (
                 <div className="mt-8 flex flex-wrap gap-3">
                   {project.github && (
-                    <Button asChild>
+                    <Button asChild className="font-bold shadow-flat hover:shadow-flat-hover transition-all">
                       <a
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        GitHub
-                        <ExternalLink className="size-4" />
+                        GitHub Repository
+                        <ExternalLink className="size-4 ml-1" />
                       </a>
                     </Button>
                   )}
@@ -120,6 +121,7 @@ export default async function ProjectPage({
                     <Button
                       variant="outline"
                       asChild
+                      className="font-bold shadow-flat hover:shadow-flat-hover transition-all"
                     >
                       <a
                         href={project.liveUrl}
@@ -127,7 +129,7 @@ export default async function ProjectPage({
                         rel="noopener noreferrer"
                       >
                         Live Demo
-                        <ExternalLink className="size-4" />
+                        <ExternalLink className="size-4 ml-1" />
                       </a>
                     </Button>
                   )}
@@ -136,7 +138,7 @@ export default async function ProjectPage({
             </div>
 
             {project.image && (
-              <div className="relative aspect-video overflow-hidden rounded-2xl border bg-muted">
+              <div className="relative aspect-video overflow-hidden border-2 border-black dark:border-[#DEDFE0] bg-muted shadow-flat">
                 <Image
                   src={project.image}
                   alt={`${project.title} preview`}
@@ -152,35 +154,35 @@ export default async function ProjectPage({
       </section>
 
       {/* Case Study */}
-      <section>
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-          <article className="prose prose-neutral dark:prose-invert max-w-none">
+      <section className="py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <article className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-black prose-headings:capitalize text-black dark:text-[#DEDFE0]">
             {content}
           </article>
         </div>
       </section>
 
       {/* Project Navigation */}
-      <section className="border-t">
-        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="border-t-2 border-border py-12">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-4 sm:grid-cols-2">
             {previousProject ? (
               <Button
                 variant="outline"
                 asChild
-                className="h-auto justify-start p-5"
+                className="h-auto justify-start p-5 border-2 border-black dark:border-[#DEDFE0] shadow-flat hover:shadow-flat-hover transition-all"
               >
                 <Link
                   href={`/projects/${previousProject.slug}`}
                 >
                   <ArrowLeft className="size-4" />
 
-                  <span className="flex flex-col items-start">
-                    <span className="text-xs text-muted-foreground">
-                      Previous project
+                  <span className="flex flex-col items-start ml-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#FE7F2D]">
+                      Previous Project
                     </span>
 
-                    <span className="mt-1 font-medium">
+                    <span className="mt-1 font-black text-sm capitalize">
                       {previousProject.title}
                     </span>
                   </span>
@@ -194,17 +196,17 @@ export default async function ProjectPage({
               <Button
                 variant="outline"
                 asChild
-                className="h-auto justify-end p-5"
+                className="h-auto justify-end p-5 border-2 border-black dark:border-[#DEDFE0] shadow-flat hover:shadow-flat-hover transition-all"
               >
                 <Link
                   href={`/projects/${nextProject.slug}`}
                 >
-                  <span className="flex flex-col items-end">
-                    <span className="text-xs text-muted-foreground">
-                      Next project
+                  <span className="flex flex-col items-end mr-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#FE7F2D]">
+                      Next Project
                     </span>
 
-                    <span className="mt-1 font-medium">
+                    <span className="mt-1 font-black text-sm capitalize">
                       {nextProject.title}
                     </span>
                   </span>
