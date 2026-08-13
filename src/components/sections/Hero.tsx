@@ -31,19 +31,19 @@ export function Hero() {
       />
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-[auto_1fr_auto] items-center gap-6 lg:gap-8">
-          {/* Left Side Transparent 3D Line Penguin (Desktop) */}
+        <div className="grid lg:grid-cols-[auto_1fr] items-center gap-8 lg:gap-12">
+          {/* Single Left Side 3D Crystal Penguin */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="hidden xl:flex justify-center"
+            className="flex justify-center lg:justify-start order-2 lg:order-1"
           >
-            <Penguin3DCanvas side="left" />
+            <Penguin3DCanvas side="left" size={360} />
           </motion.div>
 
           {/* Main Hero Center Information */}
-          <div className="max-w-3xl">
+          <div className="max-w-3xl order-1 lg:order-2">
             <div className="gsap-reveal">
               <Badge className="mb-6 border-2 border-black bg-[#FE7F2D] text-black font-bold lowercase rounded-none px-3 py-1 text-xs shadow-[2px_2px_0px_0px_#000000]">
                 {profile.availability.toLowerCase()}
@@ -116,16 +116,6 @@ export function Hero() {
               based in {profile.location.toLowerCase()}
             </p>
           </div>
-
-          {/* Right Side Transparent 3D Line Penguin */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex justify-center lg:justify-end mt-6 lg:mt-0"
-          >
-            <Penguin3DCanvas side="right" />
-          </motion.div>
         </div>
       </div>
     </GSAPSectionWrapper>
