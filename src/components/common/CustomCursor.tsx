@@ -22,6 +22,7 @@ export function CustomCursor() {
       !window.matchMedia("(hover: hover)").matches;
 
     if (prefersReducedMotion || isTouchDevice) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsMobile(true);
       return;
     }

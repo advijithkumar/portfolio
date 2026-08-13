@@ -32,7 +32,12 @@ export function Penguin3DCanvas({
     camera.position.set(0, 0.3, 6.2);
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    const canvasSize = Math.min(container.clientWidth || size, size);
+    
+    // Reduce size on mobile screens (< 768px)
+    const isMobileScreen = window.innerWidth < 768;
+    const targetSize = isMobileScreen ? Math.min(size, 200) : size;
+    const canvasSize = Math.min(container.clientWidth || targetSize, targetSize);
+    
     renderer.setSize(canvasSize, canvasSize);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
