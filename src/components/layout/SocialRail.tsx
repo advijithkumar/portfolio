@@ -57,6 +57,13 @@ export function SocialRail() {
     setTheme(nextTheme);
   };
 
+  const checkIsActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
     <aside
       aria-label="Site Navigation and Socials"
@@ -66,7 +73,7 @@ export function SocialRail() {
         {/* Navigation Section */}
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = pathname === item.href;
+          const isActive = checkIsActive(item.href);
 
           return (
             <Magnetic key={item.href}>

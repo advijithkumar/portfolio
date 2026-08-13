@@ -63,23 +63,23 @@ export function InteractiveBackground3D() {
       new THREE.BufferAttribute(positions, 3)
     );
 
-    // Node Points Material
+    // Node Points Material - High Contrast Orange
     const pointsMaterial = new THREE.PointsMaterial({
       color: 0xfe7f2d,
-      size: 0.35,
+      size: 0.45,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.9,
     });
 
     const pointCloud = new THREE.Points(geometry, pointsMaterial);
     scene.add(pointCloud);
 
-    // Dynamic Connection Lines
+    // Dynamic Connection Lines - Bright Slate/Cyan Contrast
     const linesGeometry = new THREE.BufferGeometry();
     const linesMaterial = new THREE.LineBasicMaterial({
-      color: 0x233d4d,
+      color: 0x38bdf8,
       transparent: true,
-      opacity: 0.25,
+      opacity: 0.45,
     });
     const linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
     scene.add(linesMesh);
@@ -208,7 +208,7 @@ export function InteractiveBackground3D() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-40 dark:opacity-30 overflow-hidden"
+      className="fixed inset-0 pointer-events-none z-0 opacity-60 dark:opacity-60 overflow-hidden"
       aria-hidden="true"
     />
   );
