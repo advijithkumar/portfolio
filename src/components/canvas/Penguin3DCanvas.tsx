@@ -9,6 +9,7 @@ interface Penguin3DCanvasProps {
   side?: "left" | "right";
   size?: number;
   interactive?: boolean;
+  onReady?: () => void;
 }
 
 export function Penguin3DCanvas({
@@ -16,6 +17,7 @@ export function Penguin3DCanvas({
   side = "right",
   size = 320,
   interactive = true,
+  onReady,
 }: Penguin3DCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -210,6 +212,12 @@ export function Penguin3DCanvas({
       container.addEventListener("click", handleClick);
     }
 
+    // Notify ready after initial render
+    renderer.render(scene, camera);
+    if (onReady) {
+      onReady();
+    }
+
     // Render Animation Loop
     let animationFrameId: number;
     const clock = new THREE.Clock();
@@ -275,7 +283,7 @@ export function Penguin3DCanvas({
       eyeMaterial.dispose();
       renderer.dispose();
     };
-  }, [side, size, interactive]);
+  }, [side, size, interactive, onReady]);
 
   return (
     <div

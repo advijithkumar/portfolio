@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import { motion } from "motion/react";
@@ -13,6 +14,8 @@ import { GSAPSectionWrapper } from "@/components/sections/GSAPSectionWrapper";
 import { Penguin3DCanvas } from "@/components/canvas/Penguin3DCanvas";
 
 export function Hero() {
+  const [isPenguinReady, setIsPenguinReady] = useState(false);
+
   return (
     <GSAPSectionWrapper
       id="hero"
@@ -34,16 +37,25 @@ export function Hero() {
         <div className="grid lg:grid-cols-[auto_1fr] items-center gap-8 lg:gap-12">
           {/* Single Left Side 3D Crystal Penguin */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
             className="flex justify-center lg:justify-start order-2 lg:order-1"
           >
-            <Penguin3DCanvas side="left" size={360} />
+            <Penguin3DCanvas
+              side="left"
+              size={360}
+              onReady={() => setIsPenguinReady(true)}
+            />
           </motion.div>
 
-          {/* Main Hero Center Information */}
-          <div className="max-w-3xl order-1 lg:order-2">
+          {/* Main Hero Center Information - Enters when 3D Penguin is ready */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: isPenguinReady ? 1 : 0.8, y: isPenguinReady ? 0 : 10 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="max-w-3xl order-1 lg:order-2"
+          >
             <div className="gsap-reveal">
               <Badge className="mb-6 border-2 border-black bg-[#FE7F2D] text-black font-bold capitalize rounded-none px-3 py-1 text-xs shadow-[2px_2px_0px_0px_#000000]">
                 {profile.availability}
@@ -123,7 +135,7 @@ export function Hero() {
             <p className="gsap-reveal mt-8 text-xs sm:text-sm font-bold tracking-wider text-[#233D4D] dark:text-[#FE7F2D]">
               Based in {profile.location}
             </p>
-          </div>
+          </motion.div>
         </div>
       </div>
     </GSAPSectionWrapper>
