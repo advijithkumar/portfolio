@@ -66,17 +66,17 @@ export function Skills() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl gsap-reveal">
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FE7F2D]">
-            skills
+            SKILLS
           </p>
 
-          <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black lowercase tracking-tight text-black dark:text-[#DEDFE0]">
-            technologies i work with
+          <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black capitalize tracking-tight text-black dark:text-[#DEDFE0]">
+            Technologies I Work With
           </h2>
 
           <SvgDrawLine className="my-2 max-w-sm opacity-60" strokeColor="#FE7F2D" />
 
           <p className="mt-3 sm:mt-4 text-base sm:text-lg font-medium text-muted-foreground">
-            a selection of languages, frameworks, databases, and tools i use while building projects.
+            A curated selection of core languages, frameworks, databases, and systems tools I use while engineering applications.
           </p>
         </div>
 
@@ -100,12 +100,12 @@ export function Skills() {
                   </div>
 
                   <div>
-                    <h3 className="text-lg sm:text-xl font-black lowercase text-black dark:text-[#DEDFE0]">
-                      {group.title.toLowerCase()}
+                    <h3 className="text-lg sm:text-xl font-black capitalize text-black dark:text-[#DEDFE0]">
+                      {group.title}
                     </h3>
 
                     <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
-                      {group.description.toLowerCase()}
+                      {group.description}
                     </p>
                   </div>
                 </div>
@@ -119,10 +119,10 @@ export function Skills() {
                         key={skill.name}
                         whileHover={{ scale: 1.06, y: -2 }}
                         whileTap={{ scale: 0.96 }}
-                        className="interactive inline-flex items-center gap-1.5 sm:gap-2 border-2 border-black dark:border-[#DEDFE0] bg-[#EAECF0] dark:bg-[#233D4D] px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-xs font-bold lowercase tracking-wider text-black dark:text-[#DEDFE0] transition-colors hover:bg-[#FE7F2D] hover:text-black dark:hover:bg-[#FE7F2D] dark:hover:text-black"
+                        className="interactive inline-flex items-center gap-1.5 sm:gap-2 border-2 border-black dark:border-[#DEDFE0] bg-[#EAECF0] dark:bg-[#233D4D] px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-xs font-bold tracking-wider text-black dark:text-[#DEDFE0] transition-colors hover:bg-[#FE7F2D] hover:text-black dark:hover:bg-[#FE7F2D] dark:hover:text-black"
                       >
                         <Icon size={14} className="sm:w-[16px] sm:h-[16px]" />
-                        <span>{skill.name.toLowerCase()}</span>
+                        <span>{skill.name}</span>
                       </motion.div>
                     );
                   })}

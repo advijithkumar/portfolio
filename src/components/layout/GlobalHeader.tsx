@@ -10,10 +10,10 @@ export function GlobalHeader() {
         <Magnetic>
           <Link
             href="/"
-            className="interactive text-xl font-black lowercase tracking-wider text-foreground hover:text-[#FE7F2D] transition-colors"
+            className="interactive text-xl font-black uppercase tracking-wider text-foreground hover:text-[#FE7F2D] transition-colors"
             aria-label="Go to homepage"
           >
-            {profile.name.toLowerCase()}
+            {profile.name}
           </Link>
         </Magnetic>
 

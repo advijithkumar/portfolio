@@ -45,21 +45,21 @@ export function Hero() {
           {/* Main Hero Center Information */}
           <div className="max-w-3xl order-1 lg:order-2">
             <div className="gsap-reveal">
-              <Badge className="mb-6 border-2 border-black bg-[#FE7F2D] text-black font-bold lowercase rounded-none px-3 py-1 text-xs shadow-[2px_2px_0px_0px_#000000]">
-                {profile.availability.toLowerCase()}
+              <Badge className="mb-6 border-2 border-black bg-[#FE7F2D] text-black font-bold capitalize rounded-none px-3 py-1 text-xs shadow-[2px_2px_0px_0px_#000000]">
+                {profile.availability}
               </Badge>
             </div>
 
             <p className="gsap-reveal text-base sm:text-lg font-bold tracking-wider text-[#233D4D] dark:text-[#FE7F2D]">
-              Hi, i&apos;m
+              Hi, I&apos;m
             </p>
 
             <h1 className="gsap-reveal mt-3 text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight uppercase text-black dark:text-white leading-none">
               {profile.name}
             </h1>
 
-            <p className="gsap-reveal mt-4 text-lg sm:text-2xl lg:text-3xl font-extrabold text-[#233D4D] dark:text-[#DEDFE0] lowercase">
-              {profile.role.toLowerCase()}
+            <p className="gsap-reveal mt-4 text-lg sm:text-2xl lg:text-3xl font-extrabold text-[#233D4D] dark:text-[#DEDFE0] capitalize">
+              {profile.role}
             </p>
 
             {/* Anime.js SVG Accent line */}
@@ -69,17 +69,25 @@ export function Hero() {
             />
 
             <p className="gsap-reveal mt-4 max-w-2xl text-sm sm:text-base md:text-lg font-medium leading-relaxed text-muted-foreground">
-              {profile.description}
+              Final-year Computer Science student with a strong passion for{" "}
+              <strong className="font-extrabold text-black dark:text-white">Backend Development</strong>,{" "}
+              <strong className="font-extrabold text-black dark:text-white">Linux systems</strong>, and{" "}
+              <strong className="font-extrabold text-black dark:text-white">PostgreSQL</strong>. Experienced in building Web and Mobile applications using{" "}
+              <strong className="font-extrabold text-[#233D4D] dark:text-[#FE7F2D]">Node.js</strong>,{" "}
+              <strong className="font-extrabold text-[#233D4D] dark:text-[#FE7F2D]">Express</strong>,{" "}
+              <strong className="font-extrabold text-[#233D4D] dark:text-[#FE7F2D]">React</strong>,{" "}
+              <strong className="font-extrabold text-[#233D4D] dark:text-[#FE7F2D]">Spring Boot</strong>, and{" "}
+              <strong className="font-extrabold text-[#233D4D] dark:text-[#FE7F2D]">Flutter</strong>.
             </p>
 
             <div className="gsap-reveal mt-8 flex flex-wrap gap-3 sm:gap-4">
               <Magnetic>
                 <Button
-                  className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all"
+                  className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all capitalize"
                   asChild
                 >
                   <Link href="#projects">
-                    view projects
+                    View Projects
                     <ArrowDown className="size-4 ml-1" />
                   </Link>
                 </Button>
@@ -88,11 +96,11 @@ export function Hero() {
               <Magnetic>
                 <Button
                   variant="outline"
-                  className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all"
+                  className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all capitalize"
                   asChild
                 >
                   <a href={profile.resume} target="_blank" rel="noreferrer">
-                    resume
+                    Resume
                     <Download className="size-4 ml-1" />
                   </a>
                 </Button>
@@ -101,19 +109,19 @@ export function Hero() {
               <Magnetic>
                 <Button
                   variant="secondary"
-                  className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all"
+                  className="h-9 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm font-bold shadow-flat hover:shadow-flat-hover transition-all capitalize"
                   asChild
                 >
                   <a href="#contact">
-                    contact me
+                    Contact Me
                     <Mail className="size-4 ml-1" />
                   </a>
                 </Button>
               </Magnetic>
             </div>
 
-            <p className="gsap-reveal mt-8 text-xs sm:text-sm font-bold lowercase tracking-wider text-[#233D4D] dark:text-[#FE7F2D]">
-              based in {profile.location.toLowerCase()}
+            <p className="gsap-reveal mt-8 text-xs sm:text-sm font-bold tracking-wider text-[#233D4D] dark:text-[#FE7F2D]">
+              Based in {profile.location}
             </p>
           </div>
         </div>

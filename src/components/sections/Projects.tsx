@@ -22,24 +22,24 @@ export function Projects() {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between border-b-2 border-border pb-6 sm:pb-8 gsap-reveal">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FE7F2D]">
-              projects
+              PROJECTS
             </p>
 
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black lowercase tracking-tight text-black dark:text-[#DEDFE0]">
-              things i&apos;ve built
+            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black capitalize tracking-tight text-black dark:text-[#DEDFE0]">
+              Things I&apos;ve Built
             </h2>
 
             <SvgDrawLine className="my-2 max-w-sm opacity-60" strokeColor="#FE7F2D" />
 
             <p className="mt-3 sm:mt-4 text-base sm:text-lg font-medium text-muted-foreground">
-              a selection of projects where i explore software, systems, and practical technology.
+              A selection of software projects and systems engineered with practical technologies.
             </p>
           </div>
 
           <Magnetic>
-            <Button variant="outline" className="h-9 px-4 text-xs font-bold shadow-flat hover:shadow-flat-hover transition-all" asChild>
+            <Button variant="outline" className="h-9 px-4 text-xs font-bold shadow-flat hover:shadow-flat-hover transition-all capitalize" asChild>
               <Link href="/projects">
-                view all projects
+                View All Projects
                 <ArrowRight className="size-4 ml-1" />
               </Link>
             </Button>

@@ -52,17 +52,17 @@ export function Contact() {
           <div className="flex flex-col justify-between gsap-reveal">
             <div>
               <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FE7F2D]">
-                get in touch
+                GET IN TOUCH
               </p>
 
-              <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black lowercase tracking-tight text-black dark:text-[#DEDFE0]">
-                let&apos;s work together
+              <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black capitalize tracking-tight text-black dark:text-[#DEDFE0]">
+                Let&apos;s Work Together
               </h2>
 
               <SvgDrawLine className="my-2 max-w-xs opacity-60" strokeColor="#233D4D" />
 
               <p className="mt-4 sm:mt-6 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-muted-foreground">
-                have a project in mind, an opportunity to discuss, or just want to say hi? fill out the form and i will get back to you as soon as possible.
+                Have a project in mind, an engineering opportunity to discuss, or just want to say hi? Fill out the form and I will get back to you as soon as possible.
               </p>
             </div>
 
@@ -70,9 +70,9 @@ export function Contact() {
               whileHover={{ y: -4 }}
               className="mt-6 sm:mt-8 border-2 border-black dark:border-[#DEDFE0] bg-[#233D4D] p-5 sm:p-6 shadow-flat text-white hidden lg:block"
             >
-              <h3 className="text-lg sm:text-xl font-black lowercase text-[#FE7F2D]">availability</h3>
+              <h3 className="text-lg sm:text-xl font-black capitalize text-[#FE7F2D]">Availability</h3>
               <p className="mt-2 text-xs sm:text-sm font-semibold text-[#EAECF0]">
-                currently open to freelance opportunities, remote collaborations, and full-time engineering roles.
+                Currently open to freelance opportunities, remote collaborations, and full-time software engineering roles.
               </p>
             </motion.div>
           </div>
@@ -83,9 +83,9 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-xs sm:text-sm font-black lowercase tracking-wider text-black dark:text-white"
+                  className="block text-xs sm:text-sm font-black capitalize tracking-wider text-black dark:text-white"
                 >
-                  name
+                  Name
                 </label>
                 <input
                   type="text"
@@ -93,7 +93,7 @@ export function Contact() {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="your name"
+                  placeholder="Your Name"
                   className="interactive mt-1.5 block w-full border-2 border-black dark:border-[#EAECF0] bg-[#EAECF0]/30 dark:bg-[#233D4D]/50 px-3 py-2 sm:px-4 sm:py-3 text-sm font-medium text-black dark:text-white placeholder:text-muted-foreground focus:bg-white dark:focus:bg-black focus:outline-none focus:ring-2 focus:ring-[#FE7F2D] transition-colors"
                 />
               </div>
@@ -101,9 +101,9 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-xs sm:text-sm font-black lowercase tracking-wider text-black dark:text-white"
+                  className="block text-xs sm:text-sm font-black capitalize tracking-wider text-black dark:text-white"
                 >
-                  email
+                  Email
                 </label>
                 <input
                   type="email"
@@ -119,9 +119,9 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-xs sm:text-sm font-black lowercase tracking-wider text-black dark:text-white"
+                  className="block text-xs sm:text-sm font-black capitalize tracking-wider text-black dark:text-white"
                 >
-                  message
+                  Message
                 </label>
                 <textarea
                   id="message"
@@ -129,7 +129,7 @@ export function Contact() {
                   required
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="tell me about your project..."
+                  placeholder="Tell me about your project..."
                   className="interactive mt-1.5 block w-full border-2 border-black dark:border-[#EAECF0] bg-[#EAECF0]/30 dark:bg-[#233D4D]/50 px-3 py-2 sm:px-4 sm:py-3 text-sm font-medium text-black dark:text-white placeholder:text-muted-foreground focus:bg-white dark:focus:bg-black focus:outline-none focus:ring-2 focus:ring-[#FE7F2D] transition-colors resize-none"
                 />
               </div>
@@ -160,9 +160,9 @@ export function Contact() {
                 <Button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full text-center h-10 text-xs sm:text-sm sm:h-12 border-2 border-black dark:border-white font-bold shadow-flat hover:shadow-flat-hover transition-all"
+                  className="w-full text-center h-10 text-xs sm:text-sm sm:h-12 border-2 border-black dark:border-white font-bold shadow-flat hover:shadow-flat-hover transition-all capitalize"
                 >
-                  {status === "loading" ? "sending..." : "send message"}
+                  {status === "loading" ? "Sending..." : "Send Message"}
                   <Send className="size-3.5 sm:size-4 ml-2" />
                 </Button>
               </Magnetic>

@@ -4,7 +4,6 @@ import { GraduationCap, MapPin } from "lucide-react";
 import { motion } from "motion/react";
 
 import { education } from "@/data/education";
-import { profile } from "@/data/profile";
 import { GSAPSectionWrapper } from "@/components/sections/GSAPSectionWrapper";
 import { SvgDrawLine } from "@/components/common/SvgDrawLine";
 
@@ -19,18 +18,29 @@ export function About() {
           {/* Introduction */}
           <div className="gsap-reveal">
             <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FE7F2D]">
-              About
+              ABOUT
             </p>
 
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black lowercase tracking-tight text-black dark:text-[#DEDFE0]">
-              a little about me
+            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black capitalize tracking-tight text-black dark:text-[#DEDFE0]">
+              A Little About Me
             </h2>
 
             <SvgDrawLine className="my-3 max-w-xs opacity-70" strokeColor="#233D4D" />
 
             <div className="mt-4 sm:mt-6 max-w-2xl space-y-4 text-base sm:text-lg font-medium text-muted-foreground leading-relaxed">
-              <p>{profile.about.intro}</p>
-              <p>{profile.about.focus}</p>
+              <p>
+                I am a final-year Computer Science student at{" "}
+                <strong className="font-extrabold text-black dark:text-white">Meenakshi College of Engineering</strong> interested in building scalable{" "}
+                <strong className="font-extrabold text-[#233D4D] dark:text-[#FE7F2D]">backend architectures</strong> and mobile applications.
+              </p>
+              <p>
+                My current focus includes{" "}
+                <strong className="font-extrabold text-black dark:text-white">backend engineering</strong>,{" "}
+                <strong className="font-extrabold text-black dark:text-white">PostgreSQL database design</strong>,{" "}
+                <strong className="font-extrabold text-black dark:text-white">Linux systems</strong>,{" "}
+                <strong className="font-extrabold text-black dark:text-white">distributed systems</strong>, and{" "}
+                <strong className="font-extrabold text-[#233D4D] dark:text-[#FE7F2D]">AI-assisted software development</strong>.
+              </p>
             </div>
           </div>
 
@@ -41,8 +51,8 @@ export function About() {
                 <GraduationCap className="size-4 sm:size-5" />
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-black lowercase text-black dark:text-[#DEDFE0]">
-                education
+              <h3 className="text-xl sm:text-2xl font-black capitalize text-black dark:text-[#DEDFE0]">
+                Education
               </h3>
             </div>
 
@@ -57,8 +67,8 @@ export function About() {
                   whileHover={{ y: -4, x: -2 }}
                   className="interactive border-2 border-black dark:border-[#DEDFE0] bg-card text-card-foreground p-4 sm:p-6 shadow-flat hover:shadow-flat-hover transition-all duration-200"
                 >
-                  <h4 className="text-base sm:text-lg font-black lowercase text-black dark:text-[#DEDFE0]">
-                    {item.degree.toLowerCase()}
+                  <h4 className="text-base sm:text-lg font-black capitalize text-black dark:text-[#DEDFE0]">
+                    {item.degree}
                   </h4>
 
                   <p className="mt-1 text-sm sm:text-base font-bold text-[#233D4D] dark:text-[#FE7F2D]">

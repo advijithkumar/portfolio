@@ -13,14 +13,14 @@ export function Experience() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl gsap-reveal">
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FE7F2D]">
-            experience
+            EXPERIENCE
           </p>
-          <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight lowercase text-black dark:text-[#DEDFE0]">
-            my journey
+          <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight capitalize text-black dark:text-[#DEDFE0]">
+            My Professional Journey
           </h2>
           <SvgDrawLine className="my-2 max-w-sm opacity-60" strokeColor="#233D4D" />
           <p className="mt-3 sm:mt-4 text-base sm:text-lg font-medium text-muted-foreground">
-            a track record of building backend systems, software engineering projects, and working with open source.
+            A track record of engineering backend systems, software projects, and contributing to open source.
           </p>
         </div>
 
@@ -40,8 +40,8 @@ export function Experience() {
                   <Briefcase className="size-4 sm:size-5" />
                 </div>
                 <div>
-                  <h3 className="font-black text-base sm:text-lg leading-tight group-hover:text-[#FE7F2D] transition-colors lowercase text-black dark:text-[#DEDFE0]">
-                    {exp.role.toLowerCase()}
+                  <h3 className="font-black text-base sm:text-lg leading-tight group-hover:text-[#FE7F2D] transition-colors capitalize text-black dark:text-[#DEDFE0]">
+                    {exp.role}
                   </h3>
                   <p className="text-xs sm:text-sm font-bold text-[#233D4D] dark:text-[#FE7F2D]">
                     {exp.company}
@@ -66,9 +66,9 @@ export function Experience() {
                   <Badge
                     key={tag}
                     variant="outline"
-                    className="border border-black dark:border-[#DEDFE0] bg-[#EAECF0] dark:bg-[#233D4D] text-black dark:text-[#DEDFE0] font-bold rounded-none hover:bg-black hover:text-white dark:hover:bg-[#FE7F2D] dark:hover:text-black transition-colors text-[10px] sm:text-xs px-2 py-0.5 lowercase"
+                    className="border border-black dark:border-[#DEDFE0] bg-[#EAECF0] dark:bg-[#233D4D] text-black dark:text-[#DEDFE0] font-bold rounded-none hover:bg-black hover:text-white dark:hover:bg-[#FE7F2D] dark:hover:text-black transition-colors text-[10px] sm:text-xs px-2 py-0.5"
                   >
-                    {tag.toLowerCase()}
+                    {tag}
                   </Badge>
                 ))}
               </div>
