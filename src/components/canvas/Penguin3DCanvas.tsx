@@ -2,14 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { animate, createMotionPath } from "animejs";
+import { animate } from "animejs";
 
 interface Penguin3DCanvasProps {
   className?: string;
   side?: "left" | "right";
+  size?: number;
+  interactive?: boolean;
 }
 
-export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCanvasProps) {
+export function Penguin3DCanvas({
+  className = "",
+  side = "right",
+  size = 320,
+  interactive = true,
+}: Penguin3DCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,14 +32,14 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
     camera.position.set(0, 0.3, 6.2);
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    const size = Math.min(container.clientWidth || 340, 420);
-    renderer.setSize(size, size);
+    const canvasSize = Math.min(container.clientWidth || size, size);
+    renderer.setSize(canvasSize, canvasSize);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
     container.appendChild(renderer.domElement);
 
-    // 2. Crystal Studio Lighting (Point Light Orbit + Rim Lights)
+    // 2. Crystal Studio Lighting
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
     scene.add(ambientLight);
 
@@ -48,7 +55,7 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
     blueRimLight.position.set(3, -2, -3);
     scene.add(blueRimLight);
 
-    // 3. Faceted Crystal Materials (Glossy + Clearcoat + FlatShading)
+    // 3. Faceted Crystal Materials
     const bodyMaterial = new THREE.MeshPhysicalMaterial({
       color: 0x1e293b,
       roughness: 0.15,
@@ -91,20 +98,20 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
       penguinGroup.rotation.y = -Math.PI * 0.2;
     }
 
-    // Body (Faceted Icosahedron/Dodecahedron)
+    // Body
     const bodyGeo = new THREE.IcosahedronGeometry(1.2, 1);
     bodyGeo.scale(1, 1.35, 0.95);
     const bodyMesh = new THREE.Mesh(bodyGeo, bodyMaterial);
     penguinGroup.add(bodyMesh);
 
-    // Belly (White Crystal Facets)
+    // Belly
     const bellyGeo = new THREE.IcosahedronGeometry(0.95, 1);
     bellyGeo.scale(0.82, 1.15, 0.42);
     const bellyMesh = new THREE.Mesh(bellyGeo, bellyMaterial);
     bellyMesh.position.set(0, -0.1, 0.6);
     penguinGroup.add(bellyMesh);
 
-    // Head (Faceted Head)
+    // Head
     const headGeo = new THREE.IcosahedronGeometry(0.85, 1);
     const headMesh = new THREE.Mesh(headGeo, bodyMaterial);
     headMesh.position.set(0, 1.45, 0.1);
@@ -134,14 +141,14 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
     rightShine.position.set(0.31, 1.58, 0.92);
     penguinGroup.add(leftShine, rightShine);
 
-    // Beak (Octahedron / Cone Faceted Beak)
+    // Beak
     const beakGeo = new THREE.ConeGeometry(0.22, 0.5, 5);
     beakGeo.rotateX(Math.PI / 2);
     const beakMesh = new THREE.Mesh(beakGeo, beakMaterial);
     beakMesh.position.set(0, 1.35, 0.92);
     penguinGroup.add(beakMesh);
 
-    // Flippers / Wings
+    // Flippers
     const flipperGeo = new THREE.ConeGeometry(0.4, 1.3, 5);
     flipperGeo.rotateX(Math.PI);
 
@@ -167,7 +174,7 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
 
     penguinGroup.add(leftFoot, rightFoot);
 
-    // 5. Anime.js Motion Path & Micro Animations
+    // Anime.js Path Animation
     const pathObj = { t: 0 };
     const pathAnim = animate(pathObj, {
       t: 1,
@@ -180,17 +187,23 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
     // Mouse Tracking
     const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const handleMouseMove = (e: MouseEvent) => {
+      if (!interactive) return;
       mouse.targetX = (e.clientX / window.innerWidth - 0.5) * 1.5;
       mouse.targetY = (e.clientY / window.innerHeight - 0.5) * 0.8;
     };
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+
+    if (interactive) {
+      window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    }
 
     // Spin Velocity on Click
     let spinVelocity = 0;
     const handleClick = () => {
-      spinVelocity = Math.PI * 4;
+      if (interactive) spinVelocity = Math.PI * 4;
     };
-    container.addEventListener("click", handleClick);
+    if (interactive) {
+      container.addEventListener("click", handleClick);
+    }
 
     // Render Animation Loop
     let animationFrameId: number;
@@ -200,9 +213,10 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
       animationFrameId = requestAnimationFrame(animateLoop);
       const elapsedTime = clock.getElapsedTime();
 
-      // Mouse tracking interpolation
-      mouse.x += (mouse.targetX - mouse.x) * 0.08;
-      mouse.y += (mouse.targetY - mouse.y) * 0.08;
+      if (interactive) {
+        mouse.x += (mouse.targetX - mouse.x) * 0.08;
+        mouse.y += (mouse.targetY - mouse.y) * 0.08;
+      }
 
       // Orbit Lights for Facet Sparkle
       orangePointLight.position.x = Math.sin(elapsedTime * 1.5) * 4;
@@ -214,8 +228,10 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
       if (!prefersReducedMotion) {
         // Idle Motion
         penguinGroup.position.y = Math.sin(elapsedTime * 2.2) * 0.15;
-        penguinGroup.rotation.y = (side === "left" ? 0.35 : -0.35) + mouse.x * 0.7;
-        penguinGroup.rotation.x = mouse.y * 0.35;
+        penguinGroup.rotation.y =
+          (side === "left" ? 0.35 : -0.35) +
+          (interactive ? mouse.x * 0.7 : Math.sin(elapsedTime * 0.8) * 0.3);
+        penguinGroup.rotation.x = interactive ? mouse.y * 0.35 : Math.cos(elapsedTime * 0.8) * 0.15;
 
         // Flipper Flap
         leftFlipper.rotation.z = Math.PI / 5 + Math.sin(elapsedTime * 3) * 0.12;
@@ -235,8 +251,10 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
 
     // Cleanup
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      container.removeEventListener("click", handleClick);
+      if (interactive) {
+        window.removeEventListener("mousemove", handleMouseMove);
+        container.removeEventListener("click", handleClick);
+      }
       cancelAnimationFrame(animationFrameId);
       pathAnim.pause();
 
@@ -251,17 +269,15 @@ export function Penguin3DCanvas({ className = "", side = "right" }: Penguin3DCan
       eyeMaterial.dispose();
       renderer.dispose();
     };
-  }, [side]);
+  }, [side, size, interactive]);
 
   return (
     <div
       ref={containerRef}
-      className={`interactive cursor-pointer relative flex flex-col items-center justify-center bg-transparent border-0 shadow-none pointer-events-auto ${className}`}
-      title="Click to spin the crystal penguin!"
-    >
-      <span className="absolute top-0 text-[10px] font-black uppercase tracking-widest text-[#FE7F2D] border border-black dark:border-[#DEDFE0] px-2 py-0.5 bg-white/90 dark:bg-black/90 shadow-[2px_2px_0px_0px_#000000]">
-        3D Crystal Penguin 🐧
-      </span>
-    </div>
+      className={`relative flex items-center justify-center bg-transparent border-0 shadow-none ${
+        interactive ? "interactive cursor-pointer pointer-events-auto" : "pointer-events-none"
+      } ${className}`}
+      title={interactive ? "Click to spin the crystal penguin!" : undefined}
+    />
   );
 }

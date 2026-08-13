@@ -3,6 +3,7 @@ import { GlobalFooter } from "./GlobalFooter";
 import { SocialRail } from "./SocialRail";
 import { BackgroundAnimation } from "@/components/common/BackgroundAnimation";
 import { InteractiveBackground3D } from "@/components/canvas/InteractiveBackground3D";
+import { GlobalBackgroundPenguins } from "@/components/canvas/GlobalBackgroundPenguins";
 import { CustomCursor } from "@/components/common/CustomCursor";
 
 interface MainLayoutProps {
@@ -14,6 +15,7 @@ export function MainLayout({ children }: MainLayoutProps) {
     <div className="relative flex min-h-screen flex-col overflow-x-hidden selection:bg-[#FE7F2D] selection:text-black">
       <CustomCursor />
       <InteractiveBackground3D />
+      <GlobalBackgroundPenguins />
       <BackgroundAnimation />
       
       <GlobalHeader />
