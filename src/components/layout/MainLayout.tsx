@@ -1,8 +1,9 @@
 import { GlobalHeader } from "./GlobalHeader";
 import { GlobalFooter } from "./GlobalFooter";
 import { SocialRail } from "./SocialRail";
-import { HeaderActions } from "@/components/navigation/HeaderActions";
 import { BackgroundAnimation } from "@/components/common/BackgroundAnimation";
+import { InteractiveBackground3D } from "@/components/canvas/InteractiveBackground3D";
+import { CustomCursor } from "@/components/common/CustomCursor";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -10,14 +11,15 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden selection:bg-[#FE7F2D] selection:text-black">
+      <CustomCursor />
+      <InteractiveBackground3D />
       <BackgroundAnimation />
+      
       <GlobalHeader />
 
-      {/* <HeaderActions /> */}
-
       <div className="flex flex-1">
-        <main className="min-w-0 flex-1">
+        <main className="min-w-0 flex-1 relative z-10">
           {children}
         </main>
 

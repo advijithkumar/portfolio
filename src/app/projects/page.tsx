@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { GSAPSectionWrapper } from "@/components/sections/GSAPSectionWrapper";
+import { SvgDrawLine } from "@/components/common/SvgDrawLine";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -11,27 +13,29 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main>
-      <section className="border-b">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-muted-foreground">
-            Portfolio
+      <GSAPSectionWrapper className="border-b-2 border-border">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20 sm:px-6 lg:px-8 gsap-reveal">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FE7F2D]">
+            portfolio
           </p>
 
-          <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Projects
+          <h1 className="mt-2 text-4xl sm:text-5xl lg:text-6xl font-black lowercase tracking-tight text-black dark:text-white">
+            projects
           </h1>
 
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
+          <SvgDrawLine className="my-2 max-w-sm opacity-60" strokeColor="#FE7F2D" />
+
+          <p className="mt-4 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-muted-foreground">
             A collection of software projects, experiments, and
             technical work I&apos;ve built while learning and exploring
             different areas of computer science.
           </p>
         </div>
-      </section>
+      </GSAPSectionWrapper>
 
-      <section>
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2">
+      <GSAPSectionWrapper>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
             {projects.map((project) => (
               <ProjectCard
                 key={project.slug}
@@ -40,7 +44,7 @@ export default function ProjectsPage() {
             ))}
           </div>
         </div>
-      </section>
+      </GSAPSectionWrapper>
     </main>
   );
 }

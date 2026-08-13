@@ -5,25 +5,31 @@ import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { blogPosts } from "@/data/blog";
 import { Badge } from "@/components/ui/badge";
+import { GSAPSectionWrapper } from "@/components/sections/GSAPSectionWrapper";
+import { Magnetic } from "@/components/common/Magnetic";
+import { SvgDrawLine } from "@/components/common/SvgDrawLine";
 
 export default function BlogPage() {
   return (
     <main className="min-h-screen bg-transparent py-16">
-      <section className="border-b-2 border-black dark:border-[#EAECF0] pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <GSAPSectionWrapper className="border-b-2 border-border pb-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 gsap-reveal">
           <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FE7F2D]">
             writing
           </p>
           <h1 className="mt-2 text-4xl font-black lowercase tracking-tight sm:text-5xl lg:text-6xl text-black dark:text-white">
             my blog
           </h1>
+
+          <SvgDrawLine className="my-2 max-w-sm opacity-60" strokeColor="#FE7F2D" />
+
           <p className="mt-5 max-w-2xl text-base sm:text-lg font-medium text-muted-foreground">
             thoughts, technical tutorials, and articles about backend systems, software engineering, and ui design.
           </p>
         </div>
-      </section>
+      </GSAPSectionWrapper>
 
-      <section className="py-16">
+      <GSAPSectionWrapper className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {blogPosts.map((post, index) => (
@@ -32,7 +38,8 @@ export default function BlogPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
-                className="group flex flex-col justify-between border-2 border-black dark:border-[#EAECF0] bg-card text-card-foreground p-6 shadow-flat hover:shadow-flat-hover hover:-translate-x-1 hover:-translate-y-1 transition-all duration-200"
+                whileHover={{ y: -6, x: -3 }}
+                className="interactive group flex flex-col justify-between border-2 border-black dark:border-[#EAECF0] bg-card text-card-foreground p-6 shadow-flat hover:shadow-flat-hover transition-all duration-200"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -56,11 +63,11 @@ export default function BlogPage() {
                 <div className="mt-6">
                   <div className="flex items-center gap-4 text-xs font-semibold text-muted-foreground border-b border-black/10 dark:border-white/10 pb-4 mb-4">
                     <span className="flex items-center gap-1">
-                      <Calendar className="size-3.5" />
+                      <Calendar className="size-3.5 text-[#FE7F2D]" />
                       {post.date}
                     </span>
                     <span className="flex items-center gap-1">
-                      <Clock className="size-3.5" />
+                      <Clock className="size-3.5 text-[#FE7F2D]" />
                       {post.readingTime}
                     </span>
                   </div>
@@ -76,19 +83,21 @@ export default function BlogPage() {
                     ))}
                   </div>
 
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-[#233D4D] dark:text-[#FE7F2D] group-hover:text-[#FE7F2D] transition-colors lowercase"
-                  >
-                    read article
-                    <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
+                  <Magnetic>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="interactive inline-flex items-center gap-2 text-sm font-bold text-[#233D4D] dark:text-[#FE7F2D] group-hover:text-[#FE7F2D] transition-colors lowercase"
+                    >
+                      read article
+                      <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </Magnetic>
                 </div>
               </motion.article>
             ))}
           </div>
         </div>
-      </section>
+      </GSAPSectionWrapper>
     </main>
   );
 }
