@@ -184,10 +184,10 @@ export function Penguin3DCanvas({
       alternate: true,
     });
 
-    // Mouse Tracking
+    // Mouse Tracking - Disabled on Mobile (< 768px)
     const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const handleMouseMove = (e: MouseEvent) => {
-      if (!interactive) return;
+      if (!interactive || window.innerWidth < 768) return;
       mouse.targetX = (e.clientX / window.innerWidth - 0.5) * 1.5;
       mouse.targetY = (e.clientY / window.innerHeight - 0.5) * 0.8;
     };
@@ -207,13 +207,13 @@ export function Penguin3DCanvas({
 
     // Render Animation Loop
     let animationFrameId: number;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
 
     const animateLoop = () => {
       animationFrameId = requestAnimationFrame(animateLoop);
       const elapsedTime = clock.getElapsedTime();
 
-      if (interactive) {
+      if (interactive && window.innerWidth >= 768) {
         mouse.x += (mouse.targetX - mouse.x) * 0.08;
         mouse.y += (mouse.targetY - mouse.y) * 0.08;
       }
@@ -228,10 +228,11 @@ export function Penguin3DCanvas({
       if (!prefersReducedMotion) {
         // Idle Motion
         penguinGroup.position.y = Math.sin(elapsedTime * 2.2) * 0.15;
+        const isDesktop = window.innerWidth >= 768;
         penguinGroup.rotation.y =
           (side === "left" ? 0.35 : -0.35) +
-          (interactive ? mouse.x * 0.7 : Math.sin(elapsedTime * 0.8) * 0.3);
-        penguinGroup.rotation.x = interactive ? mouse.y * 0.35 : Math.cos(elapsedTime * 0.8) * 0.15;
+          (interactive && isDesktop ? mouse.x * 0.7 : Math.sin(elapsedTime * 0.8) * 0.3);
+        penguinGroup.rotation.x = interactive && isDesktop ? mouse.y * 0.35 : Math.cos(elapsedTime * 0.8) * 0.15;
 
         // Flipper Flap
         leftFlipper.rotation.z = Math.PI / 5 + Math.sin(elapsedTime * 3) * 0.12;

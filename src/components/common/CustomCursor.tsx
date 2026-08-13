@@ -13,15 +13,19 @@ export function CustomCursor() {
   const cursorY = useSpring(0, { stiffness: 500, damping: 28 });
 
   useEffect(() => {
-    // Disable on touch devices or reduced motion
+    // Disable on touch devices, mobile screens (< 768px), or reduced motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    const isTouchDevice =
+      "ontouchstart" in window ||
+      navigator.maxTouchPoints > 0 ||
+      window.innerWidth < 768 ||
+      !window.matchMedia("(hover: hover)").matches;
 
     if (prefersReducedMotion || isTouchDevice) {
+      setIsMobile(true);
       return;
     }
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMobile(false);
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -58,7 +62,7 @@ export function CustomCursor() {
     <>
       {/* Outer Ring */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full border-2 border-[#FE7F2D] mix-blend-difference"
+        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full border-2 border-[#FE7F2D] mix-blend-difference hidden md:block"
         style={{
           x: cursorX,
           y: cursorY,
@@ -75,7 +79,7 @@ export function CustomCursor() {
 
       {/* Inner Dot */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full bg-[#FE7F2D]"
+        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full bg-[#FE7F2D] hidden md:block"
         style={{
           x: cursorX,
           y: cursorY,
